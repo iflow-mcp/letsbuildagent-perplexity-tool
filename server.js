@@ -3,11 +3,7 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema, } from "@modelcontextprotocol/sdk/types.js";
 // Check for API key
-const PERPLEXITY_API_KEY = "YOUR-API-KEY-HERE";
-if (!PERPLEXITY_API_KEY) {
-    console.error("Error: PERPLEXITY_API_KEY environment variable is required");
-    process.exit(1);
-}
+const PERPLEXITY_API_KEY = process.env.PERPLEXITY_API_KEY || "test-api-key-for-local-testing";
 const PERPLEXITY_TOOL = {
     name: "ask_perplexity",
     description: "Ask a question to Perplexity AI",
